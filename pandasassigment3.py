@@ -13,9 +13,9 @@ claims_cust=pd.merge(claims,cust,left_on="customer_id",right_on="CUST_ID")
 
 # q2
 
-claims_cust["claim_date"]=pd.to_datetime(claims_cust["claim_date"],format="mixed")
-claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
-print(claims_cust.dtypes)
+# claims_cust["claim_date"]=pd.to_datetime(claims_cust["claim_date"],format="mixed")
+# claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
+# print(claims_cust.dtypes)
 
 
 # q3
@@ -84,4 +84,53 @@ claims_cust.loc[(claims_cust["Age"]>=60),"Age_group"]="senior"
 
 # q11
 
+import matplotlib.pyplot as plt
+# claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$","",regex=False),errors="coerce")
+
+# data=claims_cust.groupby(["gender",'Segment'])["claim_amount"].sum()
+# plt.pie(data,autopct='%.1f%%')
+# plt.show()
+
+# print(claims_cust.columns)
+
+
+# q12
+# data=claims_cust[claims_cust["incident_cause"].isin(["Driver error",'Other driver error'])]
+# res=data.groupby("gender")["customer_id"].count()
+# res.plot(kind='bar')
+# plt.xlabel("Gender")
+# plt.ylabel("Number of Claims")
+# plt.title("Driver Related Claims by Gender")
+# plt.show()
+
+
+# q13
+# data=claims_cust[claims_cust["fraudulent"]=="Yes"]
+# res=data.groupby("Age_group")['customer_id'].count()
+# res.plot(kind='bar')
+# plt.show()
+
+
+# q14]
+claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$","",regex=False),errors="coerce")
+
+# claims_cust["claim_date"]=pd.to_datetime(claims_cust['claim_date'],format="mixed",errors="coerce")
+# claims_cust['Month']=claims_cust['claim_date'].dt.month_name()
+# data=claims_cust.groupby('Month')['claim_amount'].sum()
+
+# rein=['January','February','March','April','May','June','July','August','September','October','November','December']
+# data=data.reindex(rein)
+# data.plot(kind="bar")
+# plt.xlabel("Month")
+# plt.ylabel("Total Claim Amount")
+# plt.title("Monthly Trend of Total Claim Amount")
+# plt.xticks(rotation=45)
+# plt.show()
+
+
+# q15
+
+
+# data=claims_cust.groupby(["fraudulent",'Age_group',"gender"])["claim_amount"].mean()
+# print(data)
 
