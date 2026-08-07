@@ -13,9 +13,9 @@ claims_cust=pd.merge(claims,cust,left_on="customer_id",right_on="CUST_ID")
 
 # q2
 
-# claims_cust["claim_date"]=pd.to_datetime(claims_cust["claim_date"],format="mixed")
-# claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
-# print(claims_cust.dtypes)
+claims_cust["claim_date"]=pd.to_datetime(claims_cust["claim_date"],format="mixed")
+claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
+print(claims_cust.dtypes)
 
 
 # q3
@@ -83,4 +83,5 @@ claims_cust.loc[(claims_cust["Age"]>=60),"Age_group"]="senior"
 # print(data['customer_id'].count())
 
 # q11
+
 
