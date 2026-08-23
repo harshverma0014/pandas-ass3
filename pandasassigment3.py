@@ -38,34 +38,58 @@ claims_cust=pd.merge(claims,cust,left_on="customer_id",right_on="CUST_ID")
 
 # q6
 
-# claims_cust["claim_amount"]=pd.to_numeric(claims_cust["claim_amount"].str.replace("$","",regex=False),errors="coerce")
 
-# claims_cust["claim_amount"]=claims_cust["claim_amount"].fillna(claims_cust["claim_amount"].mean())
-# claims_cust['total_policy_claims']=claims_cust['total_policy_claims'].fillna(claims_cust['total_policy_claims'].mean())
+# claims_cust["claim_amount"] = claims_cust["claim_amount"].fillna(
+#     claims_cust["claim_amount"].mean()
+# )
+
+# claims_cust["total_policy_claims"] = claims_cust["total_policy_claims"].fillna(
+#     claims_cust["total_policy_claims"].mean()
+# )
+
 # print(claims_cust.isnull().sum())
+
+
+
+# q6
+
+# claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$",""))
+# claims_cust["claim_amount"] = claims_cust["claim_amount"].fillna(
+#     claims_cust["claim_amount"].mean()
+# )
+
+# claims_cust["total_policy_claims"] = claims_cust["total_policy_claims"].fillna(
+#     claims_cust["total_policy_claims"].mean()
+# )
+
+# print(claims_cust.isnull().sum())
+
+
+
+
 
 
 # q7
 
-datetoday=pd.Timestamp.today()
-claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
+# datetoday=pd.Timestamp.today()
+# claims_cust["DateOfBirth"]=pd.to_datetime(claims_cust["DateOfBirth"],format="mixed")
 
-# print(datetoday)
-claims_cust['Age']=((datetoday-claims_cust['DateOfBirth']).dt.days//365)
+# # print(datetoday)
+# claims_cust['Age']=((datetoday-claims_cust['DateOfBirth']).dt.days//365)
 
-claims_cust.loc[claims_cust["Age"]<18,"Age_group"]="childern"
+# claims_cust.loc[claims_cust["Age"]<18,"Age_group"]="childern"
 
-claims_cust.loc[(claims_cust["Age"]>=18)&(claims_cust["Age"]<30),"Age_group"]="youth"
+# claims_cust.loc[(claims_cust["Age"]>=18)&(claims_cust["Age"]<30),"Age_group"]="youth"
 
-claims_cust.loc[(claims_cust["Age"]>=30)&(claims_cust["Age"]<60),"Age_group"]="adult"
+# claims_cust.loc[(claims_cust["Age"]>=30)&(claims_cust["Age"]<60),"Age_group"]="adult"
 
-claims_cust.loc[(claims_cust["Age"]>=60),"Age_group"]="senior"
+# claims_cust.loc[(claims_cust["Age"]>=60),"Age_group"]="senior"
 # print(claims_cust['Age_group'])
 
 
 # q8
 
-# claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$","",regex=False),errors="coerce")
+# claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$","",regex=False))
 # data=claims_cust.groupby("Segment")["claim_amount"].mean()
 # print(data)
 
@@ -114,18 +138,18 @@ import matplotlib.pyplot as plt
 # q14]
 claims_cust['claim_amount']=pd.to_numeric(claims_cust['claim_amount'].str.replace("$","",regex=False),errors="coerce")
 
-# claims_cust["claim_date"]=pd.to_datetime(claims_cust['claim_date'],format="mixed",errors="coerce")
-# claims_cust['Month']=claims_cust['claim_date'].dt.month_name()
-# data=claims_cust.groupby('Month')['claim_amount'].sum()
+claims_cust["claim_date"]=pd.to_datetime(claims_cust['claim_date'],format="mixed",errors="coerce")
+claims_cust['Month']=claims_cust['claim_date'].dt.month_name()
+data=claims_cust.groupby('Month')['claim_amount'].sum()
 
-# rein=['January','February','March','April','May','June','July','August','September','October','November','December']
-# data=data.reindex(rein)
-# data.plot(kind="bar")
-# plt.xlabel("Month")
-# plt.ylabel("Total Claim Amount")
-# plt.title("Monthly Trend of Total Claim Amount")
-# plt.xticks(rotation=45)
-# plt.show()
+rein=['January','February','March','April','May','June','July','August','September','October','November','December']
+data=data.reindex(rein)
+data.plot(kind="bar")
+plt.xlabel("Month")
+plt.ylabel("Total Claim Amount")
+plt.title("Monthly Trend of Total Claim Amount")
+plt.xticks(rotation=45)
+plt.show()
 
 
 # q15
